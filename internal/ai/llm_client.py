@@ -18,6 +18,7 @@ import base64
 import json
 import logging
 import re
+from typing import Optional
 
 import cv2
 import requests
@@ -30,7 +31,7 @@ from internal.consts import (
 logger = logging.getLogger(__name__)
 
 
-def _parse_sse_stream(response) -> str | None:
+def _parse_sse_stream(response) -> Optional[str]:
     """
     解析 SSE (Server-Sent Events) 流式响应。
 
@@ -70,7 +71,7 @@ def _parse_sse_stream(response) -> str | None:
     return re.sub(r'[a-zA-Z0-9 .\-#*]', '', full_response.strip())
 
 
-def query_vision_model(api_url: str, frame, question: str) -> str | None:
+def query_vision_model(api_url: str, frame, question: str) -> Optional[str]:
     """
     查询视觉模型: 发送图片 + 文本提示, 获取分析结果。
 
@@ -129,7 +130,7 @@ def query_vision_model(api_url: str, frame, question: str) -> str | None:
         return msg
 
 
-def query_text_model(api_url: str, question: str) -> str | None:
+def query_text_model(api_url: str, question: str) -> Optional[str]:
     """
     查询纯文本模型: 用于生成训练总结等不需要图片的场景。
 

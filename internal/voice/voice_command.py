@@ -18,13 +18,14 @@
 
 import logging
 import os
+from typing import Optional
 
 from internal.consts import VOICE_OUTPUT_FILE
 
 logger = logging.getLogger(__name__)
 
 
-def get_last_voice_command() -> str | None:
+def get_last_voice_command() -> Optional[str]:
     """
     从语音识别输出文件中读取最新的语音指令。
 
