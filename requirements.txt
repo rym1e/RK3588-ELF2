@@ -1,0 +1,15 @@
+# RK3588-ELF2 智能健身助手 Python 依赖
+# 注意: 本项目运行在 RK3588 ARM64 Linux 上
+# 以下依赖用于在本机(Mac)阅读和理解代码
+
+# GUI 框架
+PyQt5>=5.15.0
+
+# 计算机视觉
+opencv-python>=4.8.0
+
+# HTTP 客户端
+requests>=2.31.0
+
+# 数值计算 (opencv 依赖)
+numpy>=1.24.0
